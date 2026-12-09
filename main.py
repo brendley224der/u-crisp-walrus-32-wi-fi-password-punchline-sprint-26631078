@@ -24,6 +24,11 @@ ENTRY = (
 
 
 def main() -> None:
+    # Self-check against the competition gate: 1-140 chars, one line.
+    if not (1 <= len(ENTRY) <= 140):
+        raise SystemExit(f"entry is {len(ENTRY)} chars, gate needs 1-140")
+    if "\n" in ENTRY or not ENTRY.strip():
+        raise SystemExit("entry must be a single non-blank line")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
